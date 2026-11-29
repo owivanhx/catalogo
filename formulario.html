@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Novo Personagem — Café Latte Archive</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="form-body-bg">
+  <div class="form-box">
+    <h1>Adicionar ao Arquivo</h1>
+    <form id="formPersonagem">
+      <label>Nome do Personagem</label>
+      <input type="text" id="nome" required placeholder="Ex: Ruggie Bucchi">
+
+      <label>Resumo Editorial (Capa)</label>
+      <input type="text" id="resumo" required placeholder="Breve descrição estética...">
+
+      <label>URL da Imagem</label>
+      <input type="url" id="imagem" required placeholder="https://...">
+
+      <label>Obra / Universo (Chave Estrangeira)</label>
+      <select id="id_obra">
+        <option value="1">1 - Twisted Wonderland</option>
+        <option value="2">2 - One Piece</option>
+        <option value="3">3 - LEGO Ninjago</option>
+        <option value="4">4 - Resident Evil</option>
+        <option value="5">5 - Percy Jackson</option>
+        <option value="6">6 - Hades</option>
+        <option value="7">7 - Marvel Comics / MCU</option>
+        <option value="8">8 - Alien Stage</option>
+        <option value="9">9 - Sanrio Universe</option>
+        <option value="10">10 - Kingdom Hearts</option>
+        <option value="11">11 - Persona 5</option>
+        <option value="12">12 - Red Dead Redemption 2</option>
+        <option value="13">13 - Devil May Cry</option>
+        <option value="14">14 - Bayonetta</option>
+        <option value="15">15 - Final Fantasy XV</option>
+      </select>
+
+      <button type="submit">Salvar no Banco de Dados</button>
+    </form>
+    <a href="index.html" class="voltar">← Voltar para o Catálogo</a>
+  </div>
+
+  <script>
+    document.getElementById('formPersonagem').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const dados = {
+        nome: document.getElementById('nome').value,
+        resumo: document.getElementById('resumo').value,
+        imagem: document.getElementById('imagem').value,
+        id_obra: parseInt(document.getElementById('id_obra').value)
+      };
+
+      const res = await fetch('/api/lista', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(dados)
+      });
+
+      if (res.ok) {
+        alert('Personagem salvo com sucesso!');
+        window.location.href = 'index.html';
+      } else {
+        alert('Erro ao salvar no banco.');
+      }
+    });
+  </script>
+</body>
+</html>
