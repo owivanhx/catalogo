@@ -3,8 +3,8 @@
 -- Projeto Catálogo Café Latte & Chocolate - IFSP Salto
 -- =============================================
 
-CREATE DATABASE IF NOT EXISTS catalogo_coquette;
-USE catalogo_coquette;
+CREATE DATABASE IF NOT EXISTS defaultdb;
+USE defaultdb;
 
 -- 1. Tabela OBRAS
 CREATE TABLE IF NOT EXISTS obra (
