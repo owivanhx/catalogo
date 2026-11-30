@@ -121,3 +121,36 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Servidor escutando na porta ${PORT}`);
 });
+
+// Cria as tabelas automaticamente na nuvem se elas não existirem
+const criarTabelasAutomaticamente = () => {
+  const sqlObra = `CREATE TABLE IF NOT EXISTS obra (
+    id_obra INT AUTO_INCREMENT PRIMARY KEY,
+    nome_obra VARCHAR(100) NOT NULL UNIQUE,
+    tipo_midia VARCHAR(50) NOT NULL
+  );`;
+
+  const sqlPersonagem = `CREATE TABLE IF NOT EXISTS personagem (
+    id_personagem BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    resumo_capa VARCHAR(255) NOT NULL,
+    imagem_capa VARCHAR(500) NOT NULL,
+    detalhes TEXT NOT NULL,
+    estilo_caderno VARCHAR(20) DEFAULT 'cream' NOT NULL,
+    id_obra INT NOT NULL,
+    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  );`;
+
+  db.query(sqlObra, (err) => { if (!err) console.log("Tabela 'obra' pronta!"); });
+  db.query(sqlPersonagem, (err) => { if (!err) console.log("Tabela 'personagem' pronta!"); });
+};
+
+// Chame esta função dentro do db.connect:
+db.connect((err) => {
+  if (err) {
+    console.error('Erro ao conectar ao MySQL:', err);
+    return;
+  }
+  console.log('Conectado ao MySQL com sucesso!');
+  criarTabelasAutomaticamente();
+});
