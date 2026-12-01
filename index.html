@@ -3,20 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Café de Personagens</title>
+  <title>Café Latte — Arquivo de Personagens</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <div class="container">
-    <nav>
-      <div class="nav-links">
-        <a href="index.html">home</a>
-        <a href="#catalogo">gallery</a>
-        <a href="/api/personagens-obras" target="_blank">api join obras</a>
-        <a href="/api/personagens-tags" target="_blank">api join tags</a>
-      </div>
+    <!-- Header limpo apenas com Pesquisa e Novo Registro -->
+    <nav style="justify-content: flex-end;">
       <div class="search-box">
         <input type="text" id="buscaInput" placeholder="search character here..." onkeyup="filtrarPersonagens()">
         <a href="formulario.html" class="btn-add">+ Novo Registro</a>
@@ -38,8 +33,9 @@
         <p class="hero-subtitle">On this ordinary day, fiction is a stolen sweet comfort.</p>
       </div>
 
+      <!-- Widget atualizado para Salto, SP -->
       <div class="widget-box">
-        <div><strong>weather</strong><br>autumn breeze / 17°C</div>
+        <div><strong>weather — Salto, SP</strong><br>ensolarado / 28°C</div>
         <hr style="border: 0.5px solid #6F4830; margin: 8px 0;">
         <div><strong>song of the day</strong><br>'the perfect pair' — café edition</div>
       </div>
@@ -85,7 +81,7 @@
         card.className = `char-card ${classeTema}`;
         card.innerHTML = `
           <div class="char-img-wrap">
-            <span class="obra-stamp">🎀 ${item.nome_obra}</span>
+            <span class="obra-stamp">🍩 ${item.nome_obra}</span>
             <img src="${item.imagem_capa}" alt="${item.personagem}" onerror="this.src='${imgFallback}'">
           </div>
           <div class="char-body">
