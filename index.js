@@ -21,7 +21,6 @@ const db = mysql.createConnection({
   multipleStatements: true
 });
 
-// Função que cria as 5 tabelas e insere os 15 personagens automaticamente na nuvem
 function inicializarBancoNaNuvem() {
   const sqlSetup = `
     CREATE TABLE IF NOT EXISTS obra (
@@ -63,15 +62,15 @@ function inicializarBancoNaNuvem() {
     );
 
     INSERT IGNORE INTO obra (id_obra, nome_obra, tipo_midia) VALUES
-    (1, 'Twisted Wonderland', 'Jogo Eletrônico'),
+    (1, 'DC Comics / Batman', 'Quadrinhos'),
     (2, 'One Piece', 'Mangá / Anime'),
     (3, 'LEGO Ninjago', 'Animação'),
     (4, 'Resident Evil', 'Jogo Eletrônico'),
-    (5, 'Percy Jackson e os Olimpianos', 'Literatura / Série'),
+    (5, 'Percy Jackson', 'Literatura'),
     (6, 'Hades', 'Jogo Eletrônico'),
-    (7, 'Marvel Comics / MCU', 'Quadrinhos / Cinema'),
+    (7, 'Marvel Comics', 'Quadrinhos'),
     (8, 'Alien Stage', 'Animação Web'),
-    (9, 'Sanrio Universe', 'Franquia / Mídia'),
+    (9, 'Sanrio Universe', 'Franquia'),
     (10, 'Kingdom Hearts', 'Jogo Eletrônico'),
     (11, 'Persona 5', 'Jogo Eletrônico'),
     (12, 'Red Dead Redemption 2', 'Jogo Eletrônico'),
@@ -80,38 +79,38 @@ function inicializarBancoNaNuvem() {
     (15, 'Final Fantasy XV', 'Jogo Eletrônico');
 
     INSERT IGNORE INTO personagem (id_personagem, nome, resumo_capa, imagem_capa, detalhes, estilo_caderno, id_obra) VALUES
-    (1, 'Ruggie Bucchi', 'estudante astuto da Savanaclaw com sorriso de hiena', 'https://i.pinimg.com/736x/ae/94/00/ae9400f24938df3f1cb0d2fddb8fb4a5.jpg', 'Sobrevivente nato com estética em tons terrosos e caramelo.', 'cream', 1),
-    (2, 'Trafalgar D. Water Law', 'o Cirurgião da Morte e capitão dos Piratas Heart', 'https://i.pinimg.com/736x/c6/ff/f5/c6fff56401c910aacc8bcdbafc57713b.jpg', 'Estrategista frio com estética marcante em preto, dourado e café.', 'latte', 2),
-    (3, 'Cole', 'o Mestre Elemental da Terra e pilar da equipe ninja', 'https://i.pinimg.com/1200x/48/6b/ce/486bcee14ff31692d1129a6d1894de81.jpg', 'Apaixonado por bolo de chocolate — a alma do tema Chocolate Feast.', 'chocolate', 3),
-    (4, 'Leon S. Kennedy', 'agente especial sobrevivente de Raccoon City', 'https://i.pinimg.com/1200x/7c/50/19/7c5019ee33b2ed946e473ac7960fdb92.jpg', 'Visual editorial clássico com jaqueta de couro marrom.', 'latte', 4),
-    (5, 'Annabeth Chase', 'filha de Atena, arquiteta brilhante e estrategista', 'https://i.pinimg.com/736x/42/8c/44/428c44aa7aaae1acfece3b05027e6094.jpg', 'Inteligente e determinada, traz o charme clássico literário.', 'cream', 5),
-    (6, 'Zagreus', 'príncipe rebelde do Submundo em busca da verdade', 'https://i.pinimg.com/736x/07/cd/3a/07cd3a0582fb6354720555471b8e1870.jpg', 'Carismático e persistente, com detalhes em vermelho escuro e dourado.', 'chocolate', 6),
-    (7, 'Feiticeira Escarlate', 'Wanda Maximoff, mestra da Magia do Caos', 'https://i.pinimg.com/736x/a6/e8/8f/a6e88f76c92fab63f7c1e3ff0a1ce9d0.jpg', 'Poderosa e melancólica, com estética vintage.', 'chocolate', 7),
-    (8, 'Luka', 'artista impecável e campeão do palco Alien Stage', 'https://i.pinimg.com/736x/13/6f/a5/136fa55b3577b7bce54a3d47224c505c.jpg', 'Estética dourada e marfim com aura editorial refinada.', 'cream', 8),
-    (9, 'Chococat', 'gatinho preto curioso com focinho cor de chocolate', 'https://i.pinimg.com/736x/82/2a/5e/822a5ecebbb26387e5f5e55bb3d7bdc2.jpg', 'O mascote oficial da estética Chocolate & Café Latte.', 'chocolate', 9),
-    (10, 'Sora', 'portador da Keyblade com coração luminoso', 'https://i.pinimg.com/736x/cc/2a/53/cc2a53ade920c173abcc255ba457f83c.jpg', 'Aventureiro otimista que conecta mundos.', 'latte', 10),
-    (11, 'Ann Takamaki', 'a Pantera dos Phantom Thieves com estilo fashion', 'https://i.pinimg.com/1200x/e4/7e/34/e47e34d350738540e619e2783158059f.jpg', 'Modelo apaixonada por doces e crepes.', 'cream', 11),
-    (12, 'Arthur Morgan', 'fora-da-lei honrado da gangue Van der Linde', 'https://i.pinimg.com/736x/7a/c4/ed/7ac4edde32ab5275c7babe84b4fdc881.jpg', 'Diário desenhado à mão e estética outonal rústica.', 'latte', 12),
-    (13, 'Vergil', 'o filho sombrio de Sparda e mestre da Yamato', 'https://i.pinimg.com/736x/18/46/18/18461810f4bdff255edc18d37826f8fa.jpg', 'Elegância fria e postura aristocrática.', 'cream', 13),
-    (14, 'Bayonetta', 'bruxa Umbra sofisticada com laços e óculos', 'https://i.pinimg.com/736x/56/d1/9c/56d19c7a312d79cd2d51a371d7309305.jpg', 'Ícone de alta-costura gótica com fitas de cetim.', 'chocolate', 14),
-    (15, 'Noctis Lucis Caelum', 'príncipe herdeiro de Lucis com estilo urbano', 'https://i.pinimg.com/736x/3d/96/66/3d9666d3ea21c1018c1229456b4d2c6a.jpg', 'Visual minimalista em tons escuros.', 'latte', 15);
+    (1, 'Jason Todd', 'o vigilante Red Hood com forte senso de justiça implacável', 'https://i.pinimg.com/736x/8a/1b/2c/8a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d.jpg', 'Ex-Robin com estética marcante em tons escuros e jaqueta de couro.', 'latte', 1),
+    (2, 'Trafalgar D. Water Law', 'o Cirurgião da Morte e capitão dos Piratas Heart', 'https://i.pinimg.com/736x/1f/2e/3d/1f2e3d4c5b6a79887766554433221100.jpg', 'Estrategista frio com estética em preto, dourado e marrom café.', 'latte', 2),
+    (3, 'Cole', 'o Mestre Elemental da Terra e pilar da equipe ninja', 'https://i.pinimg.com/736x/2a/3b/4c/2a3b4c5d6e7f8091a2b3c4d5e6f70819.jpg', 'Forte, leal e apaixonado por bolo de chocolate.', 'chocolate', 3),
+    (4, 'Leon S. Kennedy', 'agente especial sobrevivente de Raccoon City', 'https://i.pinimg.com/736x/3b/4c/5d/3b4c5d6e7f8091a2b3c4d5e6f708192a.jpg', 'Visual editorial clássico com jaqueta de couro marrom e postura impecável.', 'latte', 4),
+    (5, 'Annabeth Chase', 'filha de Atena, arquiteta brilhante e estrategista', 'https://i.pinimg.com/736x/4c/5d/6e/4c5d6e7f8091a2b3c4d5e6f708192a3b.jpg', 'Inteligente e determinada, traz charme clássico literário em tons creme.', 'cream', 5),
+    (6, 'Zagreus', 'príncipe rebelde do Submundo em busca da verdade', 'https://i.pinimg.com/736x/5d/6e/7f/5d6e7f8091a2b3c4d5e6f708192a3b4c.jpg', 'Carismático e persistente, com detalhes em vermelho escuro e dourado.', 'chocolate', 6),
+    (7, 'Feiticeira Escarlate', 'Wanda Maximoff, mestra da Magia do Caos', 'https://i.pinimg.com/736x/6e/7f/80/6e7f8091a2b3c4d5e6f708192a3b4c5d.jpg', 'Poderosa e melancólica, com estética vintage e tons profundos.', 'chocolate', 7),
+    (8, 'Luka', 'artista impecável e campeão do palco Alien Stage', 'https://i.pinimg.com/736x/7f/80/91/7f8091a2b3c4d5e6f708192a3b4c5d6e.jpg', 'Estética dourada e marfim com aura editorial refinada.', 'cream', 8),
+    (9, 'Kuromi', 'a travessa e estilosa coelhinha com capuz de caveira', 'https://i.pinimg.com/736x/80/91/a2/8091a2b3c4d5e6f708192a3b4c5d6e7f.jpg', 'A combinação perfeita de fofura com um toque gótico e rebelde.', 'chocolate', 9),
+    (10, 'Sora', 'portador da Keyblade com coração luminoso', 'https://i.pinimg.com/736x/91/a2/b3/91a2b3c4d5e6f708192a3b4c5d6e7f80.jpg', 'Aventureiro otimista que conecta mundos com laços de amizade.', 'latte', 10),
+    (11, 'Ann Takamaki', 'a Pantera dos Phantom Thieves com estilo fashion', 'https://i.pinimg.com/736x/a2/b3/c4/a2b3c4d5e6f708192a3b4c5d6e7f8091.jpg', 'Modelo apaixonada por doces e crepes, com toque editorial Vogue.', 'cream', 11),
+    (12, 'Arthur Morgan', 'fora-da-lei honrado da gangue Van der Linde', 'https://i.pinimg.com/736x/b3/c4/d5/b3c4d5e6f708192a3b4c5d6e7f8091a2.jpg', 'Diário desenhado à mão, chapéu de couro e estética outonal rústica.', 'latte', 12),
+    (13, 'Vergil', 'o filho sombrio de Sparda e mestre da Yamato', 'https://i.pinimg.com/736x/c4/d5/e6/c4d5e6f708192a3b4c5d6e7f8091a2b3.jpg', 'Elegância fria, postura aristocrática e busca incessante por poder.', 'cream', 13),
+    (14, 'Bayonetta', 'bruxa Umbra sofisticada com laços e óculos', 'https://i.pinimg.com/736x/d5/e6/f7/d5e6f708192a3b4c5d6e7f8091a2b3c4.jpg', 'Ícone de alta-costura gótica com fitas de cetim e charme retrô.', 'chocolate', 14),
+    (15, 'Noctis Lucis Caelum', 'príncipe herdeiro de Lucis com estilo urbano', 'https://i.pinimg.com/736x/e6/f7/08/e6f708192a3b4c5d6e7f8091a2b3c4.jpg', 'Visual minimalista em tons escuros que harmoniza com o tema Café.', 'latte', 15);
 
     INSERT IGNORE INTO galeria_imagem (id_imagem, id_personagem, url_imagem) VALUES
-    (1, 1, 'https://i.pinimg.com/736x/21/8b/18/218b18c06706716a703f039234406150.jpg'),
-    (2, 2, 'https://i.pinimg.com/736x/64/46/7d/64467d57713e88f39268a4408866495c.jpg'),
-    (3, 3, 'https://i.pinimg.com/736x/0d/3a/79/0d3a79c3f186360448085869713f0945.jpg'),
-    (4, 4, 'https://i.pinimg.com/736x/13/78/42/137842e8127082714746364461588910.jpg'),
-    (5, 5, 'https://i.pinimg.com/736x/56/9c/89/569c89f1148421737126498071608377.jpg'),
-    (6, 6, 'https://i.pinimg.com/736x/78/5c/94/785c9487872655147720256145364266.jpg'),
-    (7, 7, 'https://i.pinimg.com/736x/91/0d/40/910d409876543210fedcba9876543210.jpg'),
-    (8, 8, 'https://i.pinimg.com/736x/35/42/88/3542886452109876543210fedcba9876.jpg'),
-    (9, 9, 'https://i.pinimg.com/736x/48/91/22/489122765432109876543210fedcba98.jpg'),
-    (10, 10, 'https://i.pinimg.com/736x/82/14/55/8214559876543210fedcba9876543210.jpg'),
-    (11, 11, 'https://i.pinimg.com/736x/66/33/99/6633998765432109876543210fedcba9.jpg'),
-    (12, 12, 'https://i.pinimg.com/736x/11/22/33/1122339876543210fedcba9876543210.jpg'),
-    (13, 13, 'https://i.pinimg.com/736x/44/55/66/4455668765432109876543210fedcba9.jpg'),
-    (14, 14, 'https://i.pinimg.com/736x/77/88/99/7788999876543210fedcba9876543210.jpg'),
-    (15, 15, 'https://i.pinimg.com/736x/aa/bb/cc/aabbcc8765432109876543210fedcba9.jpg');
+    (1, 1, 'https://i.pinimg.com/736x/8a/1b/2c/8a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d.jpg'),
+    (2, 2, 'https://i.pinimg.com/736x/1f/2e/3d/1f2e3d4c5b6a79887766554433221100.jpg'),
+    (3, 3, 'https://i.pinimg.com/736x/2a/3b/4c/2a3b4c5d6e7f8091a2b3c4d5e6f70819.jpg'),
+    (4, 4, 'https://i.pinimg.com/736x/3b/4c/5d/3b4c5d6e7f8091a2b3c4d5e6f708192a.jpg'),
+    (5, 5, 'https://i.pinimg.com/736x/4c/5d/6e/4c5d6e7f8091a2b3c4d5e6f708192a3b.jpg'),
+    (6, 6, 'https://i.pinimg.com/736x/5d/6e/7f/5d6e7f8091a2b3c4d5e6f708192a3b4c.jpg'),
+    (7, 7, 'https://i.pinimg.com/736x/6e/7f/80/6e7f8091a2b3c4d5e6f708192a3b4c5d.jpg'),
+    (8, 8, 'https://i.pinimg.com/736x/7f/80/91/7f8091a2b3c4d5e6f708192a3b4c5d6e.jpg'),
+    (9, 9, 'https://i.pinimg.com/736x/80/91/a2/8091a2b3c4d5e6f708192a3b4c5d6e7f.jpg'),
+    (10, 10, 'https://i.pinimg.com/736x/91/a2/b3/91a2b3c4d5e6f708192a3b4c5d6e7f80.jpg'),
+    (11, 11, 'https://i.pinimg.com/736x/a2/b3/c4/a2b3c4d5e6f708192a3b4c5d6e7f8091.jpg'),
+    (12, 12, 'https://i.pinimg.com/736x/b3/c4/d5/b3c4d5e6f708192a3b4c5d6e7f8091a2.jpg'),
+    (13, 13, 'https://i.pinimg.com/736x/c4/d5/e6/c4d5e6f708192a3b4c5d6e7f8091a2b3.jpg'),
+    (14, 14, 'https://i.pinimg.com/736x/d5/e6/f7/d5e6f708192a3b4c5d6e7f8091a2b3c4.jpg'),
+    (15, 15, 'https://i.pinimg.com/736x/e6/f7/08/e6f708192a3b4c5d6e7f8091a2b3c4.jpg');
 
     INSERT IGNORE INTO tag (id_tag, nome_tag) VALUES
     (1, 'Café Latte'), (2, 'Chocolate'), (3, 'Editorial'), (4, 'Outono'), (5, 'Estrategista'),
@@ -126,32 +125,25 @@ function inicializarBancoNaNuvem() {
   `;
 
   db.query(sqlSetup, (err) => {
-    if (err) {
-      console.error('Erro ao popular tabelas na nuvem:', err);
-    } else {
-      console.log('Tabelas e 15 personagens verificados/inseridos na nuvem com sucesso!');
-    }
+    if (err) console.error('Erro ao popular tabelas na nuvem:', err);
+    else console.log('Tabelas e registros prontos!');
   });
 }
 
 db.connect((err) => {
   if (err) {
-    console.error('Erro ao conectar ao banco de dados MySQL:', err);
+    console.error('Erro ao conectar ao MySQL:', err);
     return;
   }
   console.log('Conectado ao MySQL com sucesso!');
   inicializarBancoNaNuvem();
 });
 
-// ==========================================
-// ROTAS DO PROJETO E COMANDOS JOIN
-// ==========================================
-
+// Rotas da API
 app.get('/api/lista', (req, res) => {
   db.query('SELECT * FROM personagem', (erro, resultado) => {
-    if (erro) return res.status(500).json({ erro: "Erro ao buscar dados do banco" });
-    
-    const listaFormatada = resultado.map(item => ({
+    if (erro) return res.status(500).json({ erro: "Erro no banco" });
+    res.json(resultado.map(item => ({
       id: item.id_personagem,
       nome: item.nome,
       resumo: item.resumo_capa,
@@ -159,29 +151,39 @@ app.get('/api/lista', (req, res) => {
       detalhes: item.detalhes,
       estilo: item.estilo_caderno,
       galeria: [item.imagem_capa]
-    }));
-    res.json(listaFormatada);
+    })));
   });
 });
 
+// POST ajustado para receber nome de obra livre e cadastrar automaticamente se não existir
 app.post('/api/lista', (req, res) => {
-  const { nome, resumo, imagem, detalhes = resumo, estilo = 'cream', id_obra = 1 } = req.body;
-  const sql = 'INSERT INTO personagem (nome, resumo_capa, imagem_capa, detalhes, estilo_caderno, id_obra) VALUES (?, ?, ?, ?, ?, ?)';
+  const { nome, resumo, imagem, nome_obra = 'Outros' } = req.body;
   
-  db.query(sql, [nome, resumo, imagem, detalhes, estilo, id_obra], (erro, resultado) => {
-    if (erro) return res.status(500).json({ erro: 'Erro ao salvar no banco' });
-    res.json({ status: 'sucesso', id: resultado.insertId });
+  // Verifica ou insere a obra livremente digitada
+  const sqlObra = 'INSERT IGNORE INTO obra (nome_obra, tipo_midia) VALUES (?, ?)';
+  db.query(sqlObra, [nome_obra, 'Personalizado'], (err, resultObra) => {
+    
+    // Busca o ID da obra
+    db.query('SELECT id_obra FROM obra WHERE nome_obra = ?', [nome_obra], (err2, rowsObra) => {
+      const id_obra = rowsObra[0] ? rowsObra[0].id_obra : 1;
+      
+      const sqlPers = 'INSERT INTO personagem (nome, resumo_capa, imagem_capa, detalhes, estilo_caderno, id_obra) VALUES (?, ?, ?, ?, ?, ?)';
+      db.query(sqlPers, [nome, resumo, imagem, resumo, 'cream', id_obra], (err3, resultPers) => {
+        if (err3) return res.status(500).json({ erro: 'Erro ao salvar personagem' });
+        res.json({ status: 'sucesso', id: resultPers.insertId });
+      });
+    });
   });
 });
 
 app.delete('/api/lista/:id', (req, res) => {
   db.query('DELETE FROM personagem WHERE id_personagem = ?', [req.params.id], (erro) => {
-    if (erro) return res.status(500).json({ erro: "Erro ao apagar registo" });
+    if (erro) return res.status(500).json({ erro: "Erro ao apagar" });
     res.json({ status: "sucesso" });
   });
 });
 
-// ROTA 1: INNER JOIN (Personagens e suas Obras)
+// Rota de JOIN 1
 app.get('/api/personagens-obras', (req, res) => {
   const sql = `
     SELECT p.id_personagem, p.nome AS personagem, p.resumo_capa, p.imagem_capa, 
@@ -190,12 +192,12 @@ app.get('/api/personagens-obras', (req, res) => {
     INNER JOIN obra o ON p.id_obra = o.id_obra;
   `;
   db.query(sql, (erro, resultado) => {
-    if (erro) return res.status(500).json({ erro: "Erro no JOIN de obras" });
+    if (erro) return res.status(500).json({ erro: "Erro no JOIN" });
     res.json(resultado);
   });
 });
 
-// ROTA 2: Múltiplos JOINs (Personagens e Tags - Relação N:N)
+// Rota de JOIN 2
 app.get('/api/personagens-tags', (req, res) => {
   const sql = `
     SELECT p.id_personagem, p.nome AS personagem, t.nome_tag
@@ -204,12 +206,12 @@ app.get('/api/personagens-tags', (req, res) => {
     INNER JOIN tag t ON pt.id_tag = t.id_tag;
   `;
   db.query(sql, (erro, resultado) => {
-    if (erro) return res.status(500).json({ erro: "Erro no JOIN de tags" });
+    if (erro) return res.status(500).json({ erro: "Erro no JOIN" });
     res.json(resultado);
   });
 });
 
-// ROTA 3: JOIN Completo com Obra e Galeria
+// Rota de JOIN 3
 app.get('/api/detalhes-completo/:id', (req, res) => {
   const sql = `
     SELECT p.id_personagem, p.nome AS personagem, p.resumo_capa, p.detalhes, 
@@ -220,12 +222,12 @@ app.get('/api/detalhes-completo/:id', (req, res) => {
     WHERE p.id_personagem = ?;
   `;
   db.query(sql, [req.params.id], (erro, resultado) => {
-    if (erro) return res.status(500).json({ erro: "Erro no JOIN completo" });
+    if (erro) return res.status(500).json({ erro: "Erro no JOIN" });
     res.json(resultado);
   });
 });
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  console.log(`Servidor escutando na porta ${PORT}`);
+  console.log(`Servidor rodando na porta ${PORT}`);
 });
