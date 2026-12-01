@@ -9,7 +9,11 @@
   --border-soft: #D6C5B1;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 body {
   background-color: var(--bg-cream);
@@ -25,10 +29,10 @@ body {
   height: 18px;
   width: 100%;
   background-color: var(--bg-paper);
-  background-image: 
-    linear-gradient(45deg, var(--espresso) 25%, transparent 25%), 
-    linear-gradient(-45deg, var(--espresso) 25%, transparent 25%), 
-    linear-gradient(45deg, transparent 75%, var(--espresso) 75%), 
+  background-image:
+    linear-gradient(45deg, var(--espresso) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--espresso) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--espresso) 75%),
     linear-gradient(-45deg, transparent 75%, var(--espresso) 75%);
   background-size: 18px 18px;
   background-position: 0 0, 0 9px, 9px -9px, -9px 0px;
@@ -49,7 +53,7 @@ body {
 /* Barra de Navegação */
 nav {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   padding: 16px 28px;
   background: var(--bg-cream);
@@ -58,50 +62,44 @@ nav {
   gap: 12px;
 }
 
-.nav-links {
-  display: flex;
-  gap: 20px;
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-
-.nav-links a {
-  text-decoration: none;
-  color: var(--espresso);
-  transition: 0.2s;
-}
-
-.nav-links a:hover {
-  font-weight: 700;
-  text-decoration: underline;
-}
-
 .search-box {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .search-box input {
   background: #FFFDF9;
   border: 1.5px solid var(--espresso);
   border-radius: 20px;
-  padding: 6px 14px;
+  padding: 7px 16px;
   font-size: 0.85rem;
   color: var(--text-dark);
   outline: none;
+  width: 230px;
+  transition: box-shadow 0.2s;
+}
+
+.search-box input:focus {
+  box-shadow: 0 0 0 3px rgba(201, 166, 133, 0.4);
 }
 
 .btn-add {
   background: var(--espresso);
   color: var(--bg-cream);
   border: none;
-  padding: 7px 16px;
+  padding: 8px 18px;
   border-radius: 20px;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-add:hover {
+  background: var(--mocha);
+  transform: translateY(-1px);
 }
 
 /* Hero Editorial */
@@ -115,7 +113,9 @@ nav {
 }
 
 @media (max-width: 900px) {
-  .hero-editorial { grid-template-columns: 1fr; }
+  .hero-editorial {
+    grid-template-columns: 1fr;
+  }
 }
 
 .vogue-card {
@@ -242,24 +242,52 @@ nav {
   box-shadow: 5px 5px 0px var(--caramel);
 }
 
+/* Container da Imagem com Tratamento Café Latte & Chocolate */
 .char-img-wrap {
   position: relative;
   height: 230px;
-  background: #E8DCCB;
+  background-color: #E5D4BE;
   border-bottom: 1.5px solid var(--espresso);
   overflow: hidden;
+}
+
+/* Camada suave de tom Café Latte sobre a foto (sem distorcer para roxo) */
+.char-img-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(201, 166, 133, 0.16),
+    rgba(74, 46, 27, 0.26)
+  );
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.char-card:hover .char-img-wrap::after {
+  opacity: 0.35;
 }
 
 .char-img-wrap img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: sepia(22%) saturate(85%) contrast(102%) brightness(98%);
+  transition: filter 0.3s ease, transform 0.35s ease;
+}
+
+.char-card:hover .char-img-wrap img {
+  filter: sepia(5%) saturate(95%) contrast(101%) brightness(100%);
+  transform: scale(1.03);
 }
 
 .obra-stamp {
   position: absolute;
   top: 10px;
   right: 10px;
+  z-index: 2;
   background: var(--bg-cream);
   color: var(--espresso);
   border: 1.5px solid var(--espresso);
@@ -315,9 +343,16 @@ nav {
   border-radius: 12px;
   cursor: pointer;
   font-size: 0.75rem;
+  transition: background 0.2s, color 0.2s;
 }
 
-/* Estilos específicos para a página do Formulário */
+.btn-del:hover {
+  background: var(--caramel);
+  color: var(--text-dark);
+  border-color: var(--caramel);
+}
+
+/* Página do Formulário (formulario.html) */
 .form-body-bg {
   display: flex;
   justify-content: center;
@@ -326,19 +361,19 @@ nav {
 }
 
 .form-box {
-  background: #FAF6ED;
-  border: 2px solid #4A2E1B;
+  background: var(--bg-paper);
+  border: 2px solid var(--espresso);
   border-radius: 18px;
   padding: 32px;
   width: 100%;
   max-width: 480px;
-  box-shadow: 8px 8px 0px #4A2E1B;
+  box-shadow: 8px 8px 0px var(--espresso);
 }
 
 .form-box h1 {
   font-family: 'Playfair Display', serif;
   font-style: italic;
-  color: #4A2E1B;
+  color: var(--espresso);
   margin-bottom: 18px;
   text-align: center;
 }
@@ -351,43 +386,51 @@ nav {
   margin-bottom: 4px;
 }
 
-.form-box input, .form-box textarea, .form-box select {
+.form-box input,
+.form-box textarea,
+.form-box select {
   width: 100%;
-  padding: 10px;
-  border: 1.5px solid #4A2E1B;
+  padding: 10px 12px;
+  border: 1.5px solid var(--espresso);
   border-radius: 10px;
   background: #FFFDF9;
   font-family: inherit;
+  color: var(--text-dark);
+  outline: none;
+}
+
+.form-box input:focus,
+.form-box textarea:focus,
+.form-box select:focus {
+  box-shadow: 0 0 0 3px rgba(201, 166, 133, 0.4);
 }
 
 .form-box button {
   margin-top: 20px;
   width: 100%;
   padding: 12px;
-  background: #4A2E1B;
-  color: #F5EEDF;
+  background: var(--espresso);
+  color: var(--bg-cream);
   border: none;
   border-radius: 20px;
   font-weight: 700;
   cursor: pointer;
+  transition: background 0.2s;
+}
+
+.form-box button:hover {
+  background: var(--mocha);
 }
 
 .form-box .voltar {
   display: block;
   text-align: center;
   margin-top: 14px;
-  color: #6F4830;
+  color: var(--mocha);
   font-size: 0.85rem;
   text-decoration: none;
 }
 
-/* Filtro de cor Café Latte & Chocolate em todas as imagens dos cartões */
-.char-img-wrap img {
-  filter: sepia(45%) contrast(105%) brightness(95%) hue-rotate(330deg);
-  transition: filter 0.3s ease;
-}
-
-/* Quando passar o mouse por cima, a imagem ganha um tom mais natural */
-.char-card:hover .char-img-wrap img {
-  filter: sepia(10%) contrast(100%) brightness(100%) hue-rotate(0deg);
+.form-box .voltar:hover {
+  text-decoration: underline;
 }
